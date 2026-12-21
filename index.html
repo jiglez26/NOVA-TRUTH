@@ -1,119 +1,144 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#050711">
 <title>NOVA TRUTH</title>
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;
- background:#050711;
- color:white;
- font-family:Arial,sans-serif;
- min-height:100vh;
-}
-header{
- text-align:center;
- padding:35px 15px;
- background:linear-gradient(135deg,#07152e,#160b32);
- border-bottom:1px solid #1765ff;
-}
-.logo{
- font-size:35px;
- font-weight:900;
- letter-spacing:4px;
- color:#50cfff;
- text-shadow:0 0 20px #087cff;
-}
-header p{color:#a6b6d8}
-main{max-width:650px;margin:auto;padding:20px}
-.status{
- text-align:center;
- padding:15px;
- border:1px solid #164d8a;
- border-radius:12px;
- background:#0b1428;
- margin-bottom:20px;
-}
-h2{color:#69caff;font-size:19px}
-.grid{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:12px;
-}
-.module{
- background:#10182b;
- border:1px solid #253b65;
- border-radius:14px;
- padding:20px 10px;
- text-align:center;
-}
-.module .symbol{font-size:30px}
-.module h3{font-size:15px}
-.module p{font-size:12px;color:#a5b4d0}
-button{
- background:linear-gradient(100deg,#075cff,#702bff);
- color:white;border:0;border-radius:9px;
- padding:13px;width:100%;
- font-weight:bold;cursor:pointer;
-}
-.result{
- margin-top:20px;padding:18px;
- background:#10182b;border:1px solid #253b65;
- border-radius:14px;
-}
-#message{color:#aabbd8;line-height:1.5}
-footer{text-align:center;padding:25px;color:#64738e;font-size:12px}
+:root{color-scheme:dark;--bg:#050711;--panel:#10182b;--line:#263d67;--blue:#48c8ff;--muted:#aab8d2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#14254a 0,#050711 48%);color:#f5f7ff;font-family:Arial,sans-serif;min-height:100vh}
+header{text-align:center;padding:25px 16px;border-bottom:1px solid #164b85;background:#071126cc}
+.logo{font-size:30px;font-weight:900;letter-spacing:3px;color:var(--blue);text-shadow:0 0 18px #087cff}
+header p{color:var(--muted);font-size:12px;letter-spacing:2px}
+main{width:min(680px,100%);margin:auto;padding:18px}
+.card{background:#10182bea;border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 10px 35px #0005}
+h2{color:var(--blue);font-size:19px;margin-top:0}
+label{display:block;color:#c7d4ee;font-size:13px;margin:12px 0 6px}
+input{width:100%;padding:13px;border-radius:9px;border:1px solid #344b75;background:#080f20;color:white;font-size:16px}
+button{border:0;border-radius:10px;padding:13px 15px;color:white;background:linear-gradient(100deg,#075cff,#702bff);font-weight:700;width:100%;margin-top:10px;cursor:pointer}
+button.secondary{background:#26334d}button.danger{background:#713044}
+button:disabled{opacity:.5}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row button{flex:1;min-width:130px}
+.muted{color:var(--muted);font-size:13px;line-height:1.5}
+.hidden{display:none!important}
+.status{padding:12px;border-radius:10px;background:#091326;color:#c5d6f4;line-height:1.5}
+.item{padding:12px;margin:9px 0;background:#091326;border:1px solid #20385f;border-radius:10px;overflow-wrap:anywhere}
+.item small{color:var(--muted)}
+footer{text-align:center;padding:20px;color:#71809c;font-size:12px}
+a{color:var(--blue)}
 </style>
 </head>
 <body>
-<header>
- <div class="logo">NOVA TRUTH</div>
- <p>INTELLIGENCE ANALYSIS SYSTEM</p>
-</header>
+<header><div class="logo">NOVA TRUTH</div><p>INTELLIGENCE ANALYSIS SYSTEM</p></header>
 <main>
- <div class="status">
-  <strong>● SISTEMA EN LÍNEA</strong>
-  <p>Centro de análisis NOVA AI</p>
- </div>
- <h2>MÓDULOS DE ANÁLISIS</h2>
- <div class="grid">
-  <div class="module">
-   <div class="symbol">🎙️</div>
-   <h3>NOVA VOICE</h3>
-   <p>Análisis de voz</p>
-  </div>
-  <div class="module">
-   <div class="symbol">👁️</div>
-   <h3>NOVA VISION</h3>
-   <p>Análisis facial</p>
-  </div>
-  <div class="module">
-   <div class="symbol">🧠</div>
-   <h3>NOVA AI</h3>
-   <p>Análisis de respuestas</p>
-  </div>
-  <div class="module">
-   <div class="symbol">❤️</div>
-   <h3>NOVA PULSE</h3>
-   <p>Datos biométricos</p>
-  </div>
- </div>
- <div class="result">
-  <h2>INFORME NOVA</h2>
-  <p id="message">Selecciona un módulo para comenzar.</p>
-  <button onclick="showInfo()">INICIAR SISTEMA</button>
- </div>
+<section id="auth" class="card">
+<h2>Acceso privado</h2>
+<p class="muted">Crea tu cuenta o inicia sesión para acceder a tus informes personales.</p>
+<label for="email">Correo electrónico</label><input id="email" type="email" autocomplete="email" placeholder="tu@correo.com">
+<label for="password">Contraseña</label><input id="password" type="password" autocomplete="current-password" placeholder="Mínimo 8 caracteres">
+<div class="row"><button id="signup">Crear cuenta</button><button id="login" class="secondary">Iniciar sesión</button></div>
+<button id="reset" class="secondary">Enviar enlace para recuperar contraseña</button>
+<p id="authMsg" class="muted" role="status"></p>
+</section>
+<section id="app" class="hidden">
+<div class="card">
+<div class="row" style="align-items:center;justify-content:space-between"><h2 style="margin:0">Panel personal</h2><button id="logout" class="secondary" style="width:auto;margin:0">Cerrar sesión</button></div>
+<p id="who" class="muted"></p>
+<div class="status">Tu sesión está protegida. Los informes se guardan asociados a tu cuenta.</div>
+</div>
+<div class="card">
+<h2>Guardar informe de análisis</h2>
+<label for="title">Título</label><input id="title" maxlength="100" value="Análisis NOVA">
+<label for="module">Módulo</label>
+<input id="module" maxlength="40" value="NOVA VOICE">
+<label for="metrics">Notas y métricas observadas</label>
+<input id="metrics" maxlength="1000" placeholder="Ej.: duración 35 s; pausas observadas 4">
+<p class="muted">Guarda observaciones acústicas o notas. No introduzcas datos sensibles de otras personas sin su consentimiento.</p>
+<button id="save">Guardar informe privado</button>
+<p id="saveMsg" class="muted" role="status"></p>
+</div>
+<div class="card">
+<h2>Mi historial</h2>
+<button id="refresh" class="secondary">Actualizar historial</button>
+<div id="history" class="muted">Cargando informes…</div>
+</div>
+<div class="card">
+<h2>Uso responsable</h2>
+<p class="muted">NOVA TRUTH puede organizar observaciones de voz, imagen y respuestas, pero no puede determinar de forma fiable si una persona miente. El estrés, la discapacidad, el contexto y las diferencias individuales pueden alterar estas señales. Los informes no deben utilizarse como prueba ni para tomar decisiones importantes sobre otras personas.</p>
+</div>
+</section>
 </main>
-<footer>NOVA TRUTH © 2026 | Análisis experimental</footer>
+<footer>NOVA TRUTH · Informes privados · Versión inicial</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-function showInfo(){
- document.getElementById("message").textContent=
- "Sistema preparado. Los módulos mostrarán indicadores observables, no determinarán si una persona miente.";
+const SUPABASE_URL = "https://stbkcvwyfniqogpbwnad.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_GFs2sDRaZ1sP7bk9n5VKaw_gHda-IKN";
+const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+const $ = id => document.getElementById(id);
+function message(id,text){$(id).textContent=text}
+function showSession(session){
+  const signedIn=!!session;
+  $("auth").classList.toggle("hidden",signedIn);
+  $("app").classList.toggle("hidden",!signedIn);
+  if(session){$("who").textContent="Sesión iniciada: "+session.user.email;loadReports();}
 }
+async function signUp(){
+ const email=$("email").value.trim(),password=$("password").value;
+ if(!email||password.length<8){message("authMsg","Escribe un correo válido y una contraseña de al menos 8 caracteres.");return;}
+ message("authMsg","Creando cuenta…");
+ const {data,error}=await client.auth.signUp({email,password});
+ message("authMsg",error?error.message:(data.session?"Cuenta creada.":"Cuenta creada. Revisa tu correo para confirmar la dirección y después inicia sesión."));
+}
+async function signIn(){
+ const email=$("email").value.trim(),password=$("password").value;
+ message("authMsg","Iniciando sesión…");
+ const {error}=await client.auth.signInWithPassword({email,password});
+ message("authMsg",error?error.message:"");
+}
+async function resetPassword(){
+ const email=$("email").value.trim();
+ if(!email){message("authMsg","Escribe primero tu correo electrónico.");return;}
+ const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+ message("authMsg",error?error.message:"Si el correo está registrado, recibirás un enlace para recuperar la contraseña.");
+}
+async function saveReport(){
+ const {data:{user}}=await client.auth.getUser();
+ if(!user){message("saveMsg","Inicia sesión de nuevo.");return;}
+ const title=$("title").value.trim()||"Análisis NOVA";
+ const moduleName=$("module").value.trim()||"NOVA";
+ const notes=$("metrics").value.trim();
+ message("saveMsg","Guardando…");
+ const {error}=await client.from("analysis_reports").insert({user_id:user.id,title,module:moduleName,metrics:{notes}});
+ message("saveMsg",error?("No se pudo guardar: "+error.message):"Informe guardado de forma privada.");
+ if(!error){$("metrics").value="";loadReports();}
+}
+async function loadReports(){
+ const {data,error}=await client.from("analysis_reports").select("id,title,module,metrics,created_at").order("created_at",{ascending:false}).limit(50);
+ const box=$("history");
+ if(error){box.textContent="No se pudo cargar el historial: "+error.message;return;}
+ box.innerHTML="";
+ if(!data.length){box.textContent="Todavía no tienes informes guardados.";return;}
+ data.forEach(report=>{
+  const el=document.createElement("div");el.className="item";
+  const heading=document.createElement("strong");heading.textContent=report.title;
+  const detail=document.createElement("p");detail.className="muted";detail.textContent=report.module+" · "+new Date(report.created_at).toLocaleString();
+  const notes=document.createElement("p");notes.textContent=(report.metrics&&report.metrics.notes)||"Sin notas";
+  const del=document.createElement("button");del.className="danger";del.textContent="Eliminar informe";
+  del.onclick=()=>deleteReport(report.id);
+  el.append(heading,detail,notes,del);box.append(el);
+ });
+}
+async function deleteReport(id){
+ if(!confirm("¿Eliminar este informe?"))return;
+ const {error}=await client.from("analysis_reports").delete().eq("id",id);
+ if(error)alert("No se pudo eliminar: "+error.message);else loadReports();
+}
+$("signup").onclick=signUp;$("login").onclick=signIn;$("reset").onclick=resetPassword;
+$("logout").onclick=async()=>{await client.auth.signOut();};
+$("save").onclick=saveReport;$("refresh").onclick=loadReports;
+client.auth.onAuthStateChange((_event,session)=>showSession(session));
+client.auth.getSession().then(({data})=>showSession(data.session));
 </script>
 </body>
 </html>
