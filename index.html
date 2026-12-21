@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050711">
+<title>NOVA TRUTH</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#050711;
+ color:white;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+}
+header{
+ text-align:center;
+ padding:35px 15px;
+ background:linear-gradient(135deg,#07152e,#160b32);
+ border-bottom:1px solid #1765ff;
+}
+.logo{
+ font-size:35px;
+ font-weight:900;
+ letter-spacing:4px;
+ color:#50cfff;
+ text-shadow:0 0 20px #087cff;
+}
+header p{color:#a6b6d8}
+main{max-width:650px;margin:auto;padding:20px}
+.status{
+ text-align:center;
+ padding:15px;
+ border:1px solid #164d8a;
+ border-radius:12px;
+ background:#0b1428;
+ margin-bottom:20px;
+}
+h2{color:#69caff;font-size:19px}
+.grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+.module{
+ background:#10182b;
+ border:1px solid #253b65;
+ border-radius:14px;
+ padding:20px 10px;
+ text-align:center;
+}
+.module .symbol{font-size:30px}
+.module h3{font-size:15px}
+.module p{font-size:12px;color:#a5b4d0}
+button{
+ background:linear-gradient(100deg,#075cff,#702bff);
+ color:white;border:0;border-radius:9px;
+ padding:13px;width:100%;
+ font-weight:bold;cursor:pointer;
+}
+.result{
+ margin-top:20px;padding:18px;
+ background:#10182b;border:1px solid #253b65;
+ border-radius:14px;
+}
+#message{color:#aabbd8;line-height:1.5}
+footer{text-align:center;padding:25px;color:#64738e;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">NOVA TRUTH</div>
+ <p>INTELLIGENCE ANALYSIS SYSTEM</p>
+</header>
+<main>
+ <div class="status">
+  <strong>● SISTEMA EN LÍNEA</strong>
+  <p>Centro de análisis NOVA AI</p>
+ </div>
+ <h2>MÓDULOS DE ANÁLISIS</h2>
+ <div class="grid">
+  <div class="module">
+   <div class="symbol">🎙️</div>
+   <h3>NOVA VOICE</h3>
+   <p>Análisis de voz</p>
+  </div>
+  <div class="module">
+   <div class="symbol">👁️</div>
+   <h3>NOVA VISION</h3>
+   <p>Análisis facial</p>
+  </div>
+  <div class="module">
+   <div class="symbol">🧠</div>
+   <h3>NOVA AI</h3>
+   <p>Análisis de respuestas</p>
+  </div>
+  <div class="module">
+   <div class="symbol">❤️</div>
+   <h3>NOVA PULSE</h3>
+   <p>Datos biométricos</p>
+  </div>
+ </div>
+ <div class="result">
+  <h2>INFORME NOVA</h2>
+  <p id="message">Selecciona un módulo para comenzar.</p>
+  <button onclick="showInfo()">INICIAR SISTEMA</button>
+ </div>
+</main>
+<footer>NOVA TRUTH © 2026 | Análisis experimental</footer>
+<script>
+function showInfo(){
+ document.getElementById("message").textContent=
+ "Sistema preparado. Los módulos mostrarán indicadores observables, no determinarán si una persona miente.";
+}
+</script>
+</body>
+</html>
